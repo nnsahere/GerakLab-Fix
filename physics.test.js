@@ -1,0 +1,27 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { motion, parabola } from "./src/physics.js";
+const near = (a, b) => assert.ok(Math.abs(a - b) <= 0.01, `${a} != ${b}`);
+test("Gerak lurus, gerak parabola, dan validasi masukan", () => {
+  near(motion(0, 0.5, 0, 24).s, 12);
+  near(motion(0, 25, 0, 120).s, 3000);
+  near(motion(0, 0, 2.5, 4).v, 10);
+  near(motion(0, 0, 2.5, 4).s, 20);
+  near(motion(0, 0, 9.8, 1).s, 4.9);
+  near(motion(0, 0, 9.8, 1).v, 9.8);
+  near(motion(0, 20, -4, 5).s, 50);
+  near(motion(0, 20, -4, 5).v, 0);
+  let r = motion(0, 20, -5, 6);
+  near(r.s, 30);
+  near(r.d, 50);
+  near(r.v, -10);
+  let p = parabola(20, 30, 0, 9.8);
+  near(p.T, 2.04);
+  near(p.height, 5.1);
+  near(p.range, 35.35);
+  p = parabola(1.5, 0, 0.8, 9.8);
+  near(p.T, 0.4);
+  near(p.range, 0.61);
+  assert.throws(() => motion(0, 1, 0, 0));
+  assert.throws(() => parabola(1, 0, 0, 9.8));
+});
