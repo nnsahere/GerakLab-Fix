@@ -195,16 +195,6 @@ npm start
 
 Buka [hasil build lokal](http://localhost:3001). Saat kembali memakai Vite, kembalikan `APP_URL` ke alamat Vite. Perintah `npm start` tidak mengatur `NODE_ENV=production` secara otomatis.
 
-### Pemeriksaan sebelum digunakan di kelas
-
-- [ ] API mengembalikan `{"ok":true}`.
-- [ ] Guru dapat membuat draf, melihat pratinjau, dan menerbitkan materi dua bagian.
-- [ ] Siswa dapat mendaftar, memverifikasi akun, dan masuk.
-- [ ] Siswa dapat menyelesaikan materi dan melihat tanda centang setelah memuat ulang.
-- [ ] Guru dapat membuat satu soal angka, satu pilihan ganda, dan satu kuis.
-- [ ] Siswa dapat mengirim jawaban dan melihat nilai di **Progres Saya**.
-- [ ] Simulasi menghasilkan nilai sesuai contoh.
-
 ### Berkas penting
 
 | Lokasi                                 | Isi                                                            |
